@@ -3,7 +3,7 @@ variable "bucket_name" {
   type = string
 }
 
-variable "bucket_privacy" {
+variable "bucket_privay" {
   #description = "The privacy setting for the S3 bucket (e.g., private, public-read)"
   type    = string
   default = null
