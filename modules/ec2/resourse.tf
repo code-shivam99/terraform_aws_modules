@@ -1,15 +1,10 @@
 data "aws_ami" "amazone_linux_2026" {
   most_recent = true
-
+  owners      = ["amazon"]
 
   filter {
     name   = "name"
     values = ["amzn2-ami-hvm-*-x86_64-gp2"]
-  }
-
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"]
   }
 
   filter {
@@ -18,12 +13,11 @@ data "aws_ami" "amazone_linux_2026" {
   }
 
   filter {
-    name   = "architecture"
-    values = ["x86_64"]
+    name   = "root-device-type"
+    values = ["ebs"]
   }
-
-  owners = ["139720612996"] # Amazon's AWS account ID for official AMIs
 }
+
 
 #public ec2 instance
 resource "aws_instance" "public_instance" {
@@ -33,6 +27,6 @@ resource "aws_instance" "public_instance" {
 
   tags = {
     Name = "Public EC2 Instance"
-    env  = "Production"
+    env  = "Prod"
   }
 }
